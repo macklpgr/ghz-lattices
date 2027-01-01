@@ -31,7 +31,7 @@
 \begingroup\setlength{\parindent}{0pt}
 {\fontsize{23}{27}\selectfont\bfseries Random lattice representatives\\for repeated GHZ\par}
 \vspace{9pt}
-{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+{\color{slate}Mack Grenfell\hfill v1.0.1 \enspace 1 January 2027\par}
 \vspace{13pt}
 \small\textbf{Abstract.}
 For $n$ parallel copies of the classical GHZ game we construct strategies
@@ -65,8 +65,11 @@ Player $i$ chooses the point of least rank
  x_i=t_i+B(u_i/2+a_i),\qquad a_i\in\Z^n,
 \]
 using binary representatives of $u_i$, and answers $a_i\bmod 2$.
-The minimizers are unique almost surely for $n\ge2$. Let $P_\Lambda(\mathcal R)$
-be the win probability averaged over shifts and questions at fixed lattice.
+For $n\ge2$ and almost every $\Lambda$, the minimizers are unique
+for almost all shifts, simultaneously for all questions. On the
+exceptional null set answer arbitrarily. Write
+$P_\Lambda(\mathcal R)$ for the win probability averaged over shifts
+and questions at such a lattice.
 Put
 \[
  g=\sqrt{3}/2,\qquad K=\frac{\Gamma(2/3)^3}{g^3\sqrt{2\pi}}
@@ -96,27 +99,27 @@ bound on unrestricted play. The sharp exponential rate for that problem remains 
 \section{Integer triples and the win probability}
 Let $N_n$ be the maximum size of a set of triples $(a,b,c)$ in
 $(\Z^n)^3$ with $a+b+c=0$ such that parity determines the full
-vector in each of the three projections, as in \cite{zong}. Theorem
+vector in each projection, as in Zong's note \cite[\S2]{singletaps}
+and paper \cite[\S2]{zong}. Theorem
 \ref{main} implies
 \begin{equation}\label{lower}
  W_n\ge N_n\ge K\frac{(2\sqrt{3})^n}{\sqrt n}\left(1-\frac{\lambda}{n}-O(n^{-2})\right).
 \end{equation}
-Indeed, for any such family take each projected vector $a$ as an
-instruction to answer $(a-u)/2\bmod 2$ on question $u=a\bmod 2$.
-Do this in each role, answering arbitrarily on unused questions.
-The integer sum of the three question bits is twice their OR, so every
-triple wins, and different triples give different inputs.
-Conversely, for fixed shifts and lattice each exact zero sum of selected
-points yields an integer zero sum of the three vectors $u_i+2a_i$,
-one vector per local question. We can fix the random choices to achieve
-at least their average number of exact wins.
+In each role answer $(a-u)/2\bmod 2$ on question $u=a\bmod 2$
+for each projected vector $a$, arbitrarily elsewhere. The three
+question bits sum over the integers to twice their OR, so every
+triple wins on a distinct input. Conversely, fix the lattice and shifts
+to attain at least the average number of exact wins. Each such win
+gives an integer zero sum of the vectors $u_i+2a_i$, one per local
+question, since $\sum_i t_i=0$.
 
 Moreover, $a-b$ determines $c$ by parity and then $a,b$ by their sum
 and difference. Project by an integer linear form separating the
 finitely many distinct differences, avoiding finitely many proper
 hyperplanes. This gives a set of integer pairs $(x,y)$ on which each
 of $x,y,x+y$ takes at most $2^n$ values and $x-y$ takes at least
-the number in \eqref{lower}.
+the number in \eqref{lower}. Both \cite[\S3]{singletaps} and
+\cite[\S3]{zong} use a shared linear hash to select representatives.
 
 Chandler \cite[\S2]{chandler} and Zong \cite[(7)]{zong} give the lower
 bound $\frac4{27}4^n P_n$ with $P_n$ the probability that the sum of
@@ -132,27 +135,28 @@ in \cite{dominik} and the Gaussian construction in \cite{shin}.
 Fix the three questions. For the corresponding rankings $r_i$ put
 $A_i(s)=\{r_i<s\}$ and let $D_i$ be the set of points of minimum
 rank in their coset modulo $\Lambda$. This set is Borel by the
-countable comparisons with lattice translates. A uniform coset has,
-on average, $R$ points in $A_i(R)$ by integration over a fundamental
-domain. Almost surely these counts are finite for every positive
-integer $R$, so there is a minimum. The joint expectation over lattice
-and coset of the number of distinct ordered pairs tied below $R$ is
+countable comparisons with lattice translates. Unfolding a uniform
+coset gives mean count $R$ in $A_i(R)$. Almost surely all positive
+integer sublevels thus have finite counts, so a minimum exists.
+Averaging over lattice and coset, the expected number of distinct
+ordered pairs tied below $R$ is
 \[
  \int_{A_i(R)}\E_\Lambda\sum_{h\in\Lambda\setminus\{0\}}
        \ind_{\{r_i(x+h)=r_i(x)\}}\,dx
  = \int_{A_i(R)}\int_{\R^n}\ind_{\{r_i(x+h)=r_i(x)\}}\,dh\,dx=0.
 \]
-Here we unfolded the first point and used Siegel's mean value theorem
-\cite{siegel} for $n\ge2$. All level sets have measure zero. Thus for
+We unfolded the first point and applied Siegel's mean value theorem
+\cite{siegel} for $n\ge2$. Equality on continuous compactly supported
+functions identifies the two locally finite measures, hence suffices
+for nonnegative Borel functions. All rank levels are null. Thus for
 almost every lattice the $D_i$ are fundamental domains up to null sets.
-Exceptional choices may be filled arbitrarily.
 
 \topic{The modular condition}
-At fixed lattice the first two points are independently uniform in
+Fix such a lattice. The first two points are independently uniform in
 $D_1,D_2$, and the third is the representative of $-x_1-x_2$ in $D_3$.
-In particular it too is marginally uniform. By the bit sum identity a
-win is equivalent to $x_1+x_2+x_3\in 2\Lambda$. The conditional win
-probability is therefore
+It too is marginally uniform. By the bit sum identity a win means
+$x_1+x_2+x_3\in 2\Lambda$. Uniqueness makes the terms disjoint
+almost everywhere, so the win probability is
 \begin{equation}\label{mod}
  \sum_{w\in\Lambda}\int \ind_{D_1}(x)\ind_{D_2}(y)
                  \ind_{D_3}(2w-x-y)\,dx\,dy .
@@ -191,17 +195,14 @@ and any rankings chosen in advance,
 This also holds with only the term $w=0$ of \eqref{mod}.
 \end{theorem}
 
-In particular one can select from a predetermined list of at most
-$e^{\alpha n/2}$ systems of rankings after seeing the lattice and
-before drawing the shifts. The expected maximum absolute error over
-this list is at most $g^n e^{-\alpha n/2}$ by summing the bounds.
-Thus the optimal leading constant in Theorem~\ref{main} is unchanged
-if such lists are allowed.
+Fix a list of at most $e^{\alpha n/2}$ systems independently of the
+lattice. The expected maximum absolute error is at most
+$g^n e^{-\alpha n/2}$ by summation. Thus choosing from this list after seeing
+the lattice but before drawing the shifts leaves the optimal leading
+constant unchanged.
 
-For the proof we fix the questions and study the term
-$\T(\ind_{D_1},\ind_{D_2},\ind_{D_3})$. The domains use the same
-lattice. We will estimate the first and second moments by controlling
-intersections of sets of displacements that prevent selection.
+Fix the questions. We estimate the first two moments of
+$\T(\ind_{D_1},\ind_{D_2},\ind_{D_3})$ for a single common lattice.
 
 \topic{Joint selection}
 By Kim \cite[Proposition 3.3, $k=1$]{kim}, there are absolute
@@ -211,10 +212,10 @@ volume at most $C_0n$, for large $n$,
  \Pr\big((\Lambda\setminus\{0\})\cap S=\varnothing\big)
    =e^{-|S|/2}+O(e^{-cn}).
 \]
-The factor $1/2$ accounts for the two signs of each vector. The
-estimate extends to symmetric Borel sets of volume at most $C_0n/2$
-by symmetric open outer approximation and Siegel applied to the
-excess volume.
+Kim's $S'$ consists of points of $S$ with first nonzero coordinate
+positive, so $|S'|=|S|/2$ is the Poisson mean. Symmetric open outer
+approximation and Siegel on the excess extend the estimate to
+symmetric Borel sets of volume at most $C_0n/2$.
 
 Set $L=\epsilon n$ with $0<12\epsilon<C_0/2$. Take a list of up to six
 points $x_i$ with ranks $s_i=r_i(x_i)<L$, allowing repeated rankings.
@@ -237,6 +238,11 @@ volume forward to Lebesgue measure on $[0,\infty)$, we get
 \end{equation}
 
 \newpage
+For the radial ranking, compare Ordentlich \cite[Theorem II.4]{ord},
+who bounds the expected fraction of a Voronoi cell inside a ball
+under a conditioned lattice law. Here we need joint selection for
+up to six points under Haar measure.
+
 \topic{Convolution bounds}
 The sharp Young inequality of Beckner and Brascamp--Lieb
 \cite[(1.2)]{christ} at input exponents $3/2,3/2$ and $4/3,4/3$,
@@ -285,11 +291,12 @@ two cases.
 
 \begin{enumerate}
 \item Within one triple, the density of $x_i\pm x_k$ for different
-points is bounded by such a convolution, by dropping the third
-constraint $x_\ell\in A_\ell$. The one-point density of $x_i$ has
-the same bound since $x_i=-x_k-x_\ell$. Dilation by two only
-decreases its $L^2$ norm. Since the pushforward densities and $H$ have this same norm bound, Cauchy--Schwarz shows that each intersection
-therefore costs at most $d^n L^3$ on this triple, with a further
+indices is bounded by such a convolution. Indeed any two coordinates
+parametrize the triple with unit Jacobian, so we may drop
+$x_\ell\in A_\ell$ and integrate in $x_i,x_k$. Dropping $x_i\in A_i$
+likewise bounds the density of $x_i=-x_k-x_\ell$. Dilation by two
+multiplies its $L^2$ norm by $2^{-n/2}$. Pairing any of these densities
+with $H$ by Cauchy--Schwarz costs at most $d^n L^3$, with a further
 factor at most $g^n L^2$ if there is another triple.
 \item Across two triples the density of $x_i\pm x_k$ is a convolution
 of the separate one-point densities, possibly reflected. Each has
@@ -310,9 +317,10 @@ remaining terms of \eqref{mod} gives the full claim.\hfill$\square$
 
 \newpage
 \section{Radial optimization}\label{radial}
-By the Riesz rearrangement inequality \cite[\S1]{christ}, $\T$ on
-nonnegative functions can only increase upon symmetric decreasing
-rearrangement. Each $e^{-r_i}$ rearranges to $e^{-r_*}$ by the
+Apply the Riesz rearrangement inequality \cite[\S1]{christ} to
+$f_1,f_2$ and $f_3(-\,\cdot\,)$. Thus $\T$ on nonnegative functions
+can only increase upon symmetric decreasing rearrangement.
+Each $e^{-r_i}$ rearranges to $e^{-r_*}$ by the
 volume condition. Thus each summand in $M$ is maximized by
 $\mathcal R_*$. It remains to evaluate this one integral. We do so
 for a general radial profile to include the ball comparison.
@@ -366,9 +374,9 @@ $\sum_i a_i=0$, near zero
  Q=\frac{2\sum_i e^{-2a_i}-\sum_i e^{4a_i}}3
    =1-\frac43\|a\|_2^2+O(\|a\|_2^3).
 \]
-The quadratic expansion with its cubic error bound holds globally on the centered
-plane, since $0\le Q\le1$ outside any fixed neighborhood as well.
-Similarly $1-Q=O(\|a\|_2^2)$ everywhere.
+Outside a fixed ball about zero, $0\le Q\le1$ bounds the error by
+$1+\frac43\|a\|_2^2=O(\|a\|_2^3)$. Thus the cubic error bound and
+$1-Q=O(\|a\|_2^2)$ hold on the entire centered plane.
 
 \newpage
 For $p=(n-3)/2\ge2$, Taylor's formula on $[0,1]$ gives
@@ -403,7 +411,7 @@ on the lattice. The nonzero terms were bounded using rankings
 independent of the lattice. The estimate for a list in
 Section~\ref{approx} still requires averaging over the shifts.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \small\raggedright
 \bibitem{chandler} J. Chandler.
 \href{https://doi.org/10.5281/zenodo.24700092}{A geometric lower bound for classical parallel repetition of the GHZ game}. Zenodo, 2026.
@@ -417,10 +425,14 @@ Section~\ref{approx} still requires averaging over the shifts.
 \href{https://github.com/macklpgr/ghz-repetition/releases/tag/v1.0.0}{Crossing at maximum entropy in classical GHZ repetition}. Version 1.0.0, 2026.
 \bibitem{kim} S. Kim.
 \href{https://arxiv.org/abs/1611.02880v3}{Random lattice vectors in a set of size $O(n)$}. arXiv:1611.02880v3, 2018.
+\bibitem{ord} O. Ordentlich.
+\href{https://arxiv.org/abs/2506.19791v4}{The Voronoi spherical CDF for lattices and linear codes: new bounds for quantization and coding}. arXiv:2506.19791v4, 2026.
 \bibitem{shin} T. Shin.
 \href{https://arxiv.org/abs/2612.36044}{A Gaussian lower bound construction for the sum-difference constant}. arXiv:2612.36044, 2026.
 \bibitem{siegel} C. L. Siegel.
 A mean value theorem in geometry of numbers. \emph{Ann. of Math.} (2) \textbf{46} (1945), 340--347.
+\bibitem{singletaps} Y. Zong (singletaps).
+\href{https://github.com/singletaps/ghz-sum-difference}{A common construction for the Katz--Tao exponent and repeated GHZ}. Version 1.0.0, 2026.
 \bibitem{zong} Y. Zong.
 \href{https://arxiv.org/abs/2612.32114}{Sum-difference entropy and the classical value of repeated GHZ}. arXiv:2612.32114, 2026.
 \end{thebibliography}
