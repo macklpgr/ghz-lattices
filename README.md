@@ -18,9 +18,13 @@ Theorem 2 controls the error after averaging over shifts and questions. The play
 
 Run `python3 -B check/constants.py` from the repository root and compare with [the recorded output](check/output.txt). This prints the constants and checks two exact ball volume formulas at selected odd dimensions. Decimal comparisons are numerical diagnostics.
 
-From `lean`, run `lean -j 2 -DwarningAsError=true Area.lean` using Lean 4.37.1. The kernel checks integer parity and recovery, the normalized triangle area inequality, and two polynomial identities used in the expansion. The probabilistic and analytic arguments remain on paper.
+From `lean`, run `lean -j 2 -DwarningAsError=true Area.lean` using Lean 4.37.1. The kernel checks integer parity and recovery, the normalized triangle area inequality, and two polynomial identities used in the expansion. The full asymptotic argument is on paper.
 
 Rebuild from the repository root with `cd paper && tectonic main.tex`.
+
+## Additional Lean checks
+
+Lean verifies the modular win test, nearest-point existence, conditional win integral, bounds for question-dependent rankings and the integer-pair construction. General rankings assume almost-everywhere uniqueness. The random-lattice estimates and radial asymptotics remain written arguments. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
 
 ## Provenance
 
