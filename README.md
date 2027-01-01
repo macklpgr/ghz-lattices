@@ -24,7 +24,13 @@ Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
 ## Additional Lean checks
 
-Lean verifies the modular win test, nearest-point existence, conditional win integral, bounds for question-dependent rankings and the integer-pair construction. General rankings assume almost-everywhere uniqueness. The random-lattice estimates and radial asymptotics remain written arguments. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+Lean verifies the modular win test, nearest-point existence, conditional win integral, bounds for question-dependent rankings and the integer-pair construction. General rankings assume almost-everywhere uniqueness. The next proof derives the leading constant under explicit distributional assumptions. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+
+## Further Lean results
+
+Given the spherical projection law and normalized lattice ensembles satisfying the one-sided avoidance estimate, Lean proves that for each $c<K$ all sufficiently large dimensions admit a nearest-representative strategy winning more than $c(2\sqrt{3})^n/\sqrt{n}$ inputs. It also gives the integer-pair construction. The ensemble hypotheses, correction term, concentration and ranking optimality remain outside Lean.
+
+[Proof guide and replay](lean/extension/README.md) · [Axiom report](lean/extension/audit.txt)
 
 ## Provenance
 
