@@ -1,0 +1,428 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=25mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor,booktabs}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Random lattice representatives for repeated GHZ},pdfauthor={Mack Grenfell},pdfsubject={Random lattices, parallel repetition, sum-difference sets},linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Random lattice representatives for repeated GHZ}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{article}{8pt}{8pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{article}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\T}{\mathcal T}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\linespread{1.07}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Random lattice representatives\\for repeated GHZ\par}
+\vspace{9pt}
+{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+\vspace{13pt}
+\small\textbf{Abstract.}
+For $n$ parallel copies of the classical GHZ game we construct strategies
+winning all rounds with probability at least
+$(K+o(1))(\sqrt{3}/2)^n/\sqrt n$, where $K=1.5250625\ldots$.
+Each player chooses a nearest point in a shifted lattice coset.
+Among all rankings of points fixed before sampling a Haar random
+lattice and uniform shifts, this rule attains the optimal first two
+terms in expectation. The proof uses a two-moment estimate for
+the volume of triples of coset representatives that sum to zero.
+The same construction gives sets of integer pairs with many distinct
+differences.\par
+\endgroup
+
+\section{Choosing a representative}
+Three players receive $u_1,u_2,u_3\in\F^n$, uniform subject to
+$u_1+u_2+u_3=0$. Each gives an $n$-bit answer using only their own
+question. They win if the XOR of the answers equals the bitwise OR
+of $u_1,u_2$. Write $W_n$ for the maximum number of wins out of
+$4^n$ inputs.
+
+Call a Borel function $r\colon\R^n\to[0,\infty)$ a \emph{ranking} if
+$|\{x:r(x)<s\}|=s$ for all $s>0$, with $|\cdot|$ denoting volume.
+Fix a ranking for each player and each local question, collectively
+$\mathcal R$. These rankings may depend on $n$. Draw a Haar random
+unimodular lattice $\Lambda=B\Z^n$, using a measurable choice of
+basis. Independently of the questions draw $t_1,t_2$ independently
+and uniformly in a fundamental domain, and set $t_3=-t_1-t_2$.
+Player $i$ chooses the point of least rank
+\[
+ x_i=t_i+B(u_i/2+a_i),\qquad a_i\in\Z^n,
+\]
+using binary representatives of $u_i$, and answers $a_i\bmod 2$.
+The minimizers are unique almost surely for $n\ge2$. Let $P_\Lambda(\mathcal R)$
+be the win probability averaged over shifts and questions at fixed lattice.
+Put
+\[
+ g=\sqrt{3}/2,\qquad K=\frac{\Gamma(2/3)^3}{g^3\sqrt{2\pi}}
+ =1.5250625123\ldots,\qquad\lambda=\frac34+\frac43(\log\Gamma)''(2/3).
+\]
+
+\begin{theorem}\label{main}
+Let $\mathcal R_*$ always use $r_*(x)=\omega_n\|x\|_2^n$, where
+$\omega_n$ is the volume of the Euclidean unit ball. As $n\to\infty$,
+\begin{align*}
+ \frac{W_n}{4^n}\ \ge\ \sup_{\mathcal R}\E_\Lambda P_\Lambda(\mathcal R)
+ &= \E_\Lambda P_\Lambda(\mathcal R_*) + O(g^n e^{-\alpha n})\\
+ &= K\frac{g^n}{\sqrt n}\left(1-\frac{\lambda}{n}+O(n^{-2})\right)
+\end{align*}
+for some absolute $\alpha>0$. The same estimates hold when counting
+only wins with $x_1+x_2+x_3=0$.
+\end{theorem}
+
+The nearest-point rule uses the same ranking for every question.
+Its competitors may use a different ranking on each question, even
+with disconnected or unbounded sublevel sets. The optimization
+precedes the lattice draw. This gives no upper
+bound on unrestricted play. The sharp exponential rate for that problem remains open
+\cite{upper}.
+
+\newpage
+\section{Integer triples and the win probability}
+Let $N_n$ be the maximum size of a set of triples $(a,b,c)$ in
+$(\Z^n)^3$ with $a+b+c=0$ such that parity determines the full
+vector in each of the three projections, as in \cite{zong}. Theorem
+\ref{main} implies
+\begin{equation}\label{lower}
+ W_n\ge N_n\ge K\frac{(2\sqrt{3})^n}{\sqrt n}\left(1-\frac{\lambda}{n}-O(n^{-2})\right).
+\end{equation}
+Indeed, for any such family take each projected vector $a$ as an
+instruction to answer $(a-u)/2\bmod 2$ on question $u=a\bmod 2$.
+Do this in each role, answering arbitrarily on unused questions.
+The integer sum of the three question bits is twice their OR, so every
+triple wins, and different triples give different inputs.
+Conversely, for fixed shifts and lattice each exact zero sum of selected
+points yields an integer zero sum of the three vectors $u_i+2a_i$,
+one vector per local question. We can fix the random choices to achieve
+at least their average number of exact wins.
+
+Moreover, $a-b$ determines $c$ by parity and then $a,b$ by their sum
+and difference. Project by an integer linear form separating the
+finitely many distinct differences, avoiding finitely many proper
+hyperplanes. This gives a set of integer pairs $(x,y)$ on which each
+of $x,y,x+y$ takes at most $2^n$ values and $x-y$ takes at least
+the number in \eqref{lower}.
+
+Chandler \cite[\S2]{chandler} and Zong \cite[(7)]{zong} give the lower
+bound $\frac4{27}4^n P_n$ with $P_n$ the probability that the sum of
+two independent uniform points of a centered Euclidean ball lies in
+the ball. Its leading asymptotic appears in Dall and Christensen
+\cite[(13)]{dall}. Section~\ref{radial} gives the factor
+$2\Gamma(2/3)^3=4.9659\ldots$ by which \eqref{lower} improves its
+leading constant. The exponential rate and power of $n$ are unchanged.
+For the sum--difference exponent, see also the lattice construction
+in \cite{dominik} and the Gaussian construction in \cite{shin}.
+
+\topic{Fundamental domains}
+Fix the three questions. For the corresponding rankings $r_i$ put
+$A_i(s)=\{r_i<s\}$ and let $D_i$ be the set of points of minimum
+rank in their coset modulo $\Lambda$. This set is Borel by the
+countable comparisons with lattice translates. A uniform coset has,
+on average, $R$ points in $A_i(R)$ by integration over a fundamental
+domain. Almost surely these counts are finite for every positive
+integer $R$, so there is a minimum. The joint expectation over lattice
+and coset of the number of distinct ordered pairs tied below $R$ is
+\[
+ \int_{A_i(R)}\E_\Lambda\sum_{h\in\Lambda\setminus\{0\}}
+       \ind_{\{r_i(x+h)=r_i(x)\}}\,dx
+ = \int_{A_i(R)}\int_{\R^n}\ind_{\{r_i(x+h)=r_i(x)\}}\,dh\,dx=0.
+\]
+Here we unfolded the first point and used Siegel's mean value theorem
+\cite{siegel} for $n\ge2$. All level sets have measure zero. Thus for
+almost every lattice the $D_i$ are fundamental domains up to null sets.
+Exceptional choices may be filled arbitrarily.
+
+\topic{The modular condition}
+At fixed lattice the first two points are independently uniform in
+$D_1,D_2$, and the third is the representative of $-x_1-x_2$ in $D_3$.
+In particular it too is marginally uniform. By the bit sum identity a
+win is equivalent to $x_1+x_2+x_3\in 2\Lambda$. The conditional win
+probability is therefore
+\begin{equation}\label{mod}
+ \sum_{w\in\Lambda}\int \ind_{D_1}(x)\ind_{D_2}(y)
+                 \ind_{D_3}(2w-x-y)\,dx\,dy .
+\end{equation}
+For $\mathcal R_*$ each $D_i$ is the Voronoi cell about zero. In this
+case $x_i\cdot w\le\|w\|_2^2/2$ for every $w\in\Lambda$, precluding
+a sum of $2w$ for $w\ne0$.
+
+\newpage
+For general rankings, let $C$ count the points of a uniform coset in
+$A_i(R)$. As in the tie calculation,
+\[
+ \E C(C-1)=\int_{A_i(R)}\int_{\R^n}\ind_{A_i(R)}(x+h)\,dh\,dx=R^2.
+\]
+Hence $\operatorname{Var} C=R$ and $\E|D_i\setminus A_i(R)|=
+\Pr(C=0)\le 1/R$. Discarding all choices outside these sets costs
+at most $3/R$ in expectation. Bound the remaining terms for $w\ne0$
+by replacing $D_i$ with $A_i(R)$ and applying Siegel to the sum over
+$w\ne 0$. Their expectation is at most $2^{-n}R^3$, by the change of
+variable $z=2w-x-y$. With $R=2^{n/4}$ the total error is at most
+$4\cdot 2^{-n/4}$, exponentially smaller than $g^n$.
+
+\section{A deterministic integral}\label{approx}
+Write
+\[
+ \T(f_1,f_2,f_3)=\int_{\R^{2n}} f_1(x)f_2(y)f_3(-x-y)\,dx\,dy,
+ \qquad M=\E_{\rm questions}\T(e^{-r_1},e^{-r_2},e^{-r_3}).
+\]
+
+\begin{theorem}\label{concentrate}
+There is an absolute $\alpha>0$ such that for sufficiently large $n$
+and any rankings chosen in advance,
+\[
+ \E_\Lambda|P_\Lambda(\mathcal R)-M|\le g^n e^{-\alpha n}.
+\]
+This also holds with only the term $w=0$ of \eqref{mod}.
+\end{theorem}
+
+In particular one can select from a predetermined list of at most
+$e^{\alpha n/2}$ systems of rankings after seeing the lattice and
+before drawing the shifts. The expected maximum absolute error over
+this list is at most $g^n e^{-\alpha n/2}$ by summing the bounds.
+Thus the optimal leading constant in Theorem~\ref{main} is unchanged
+if such lists are allowed.
+
+For the proof we fix the questions and study the term
+$\T(\ind_{D_1},\ind_{D_2},\ind_{D_3})$. The domains use the same
+lattice. We will estimate the first and second moments by controlling
+intersections of sets of displacements that prevent selection.
+
+\topic{Joint selection}
+By Kim \cite[Proposition 3.3, $k=1$]{kim}, there are absolute
+$C_0,c>0$ such that for a centrally symmetric open set $S$ of
+volume at most $C_0n$, for large $n$,
+\[
+ \Pr\big((\Lambda\setminus\{0\})\cap S=\varnothing\big)
+   =e^{-|S|/2}+O(e^{-cn}).
+\]
+The factor $1/2$ accounts for the two signs of each vector. The
+estimate extends to symmetric Borel sets of volume at most $C_0n/2$
+by symmetric open outer approximation and Siegel applied to the
+excess volume.
+
+Set $L=\epsilon n$ with $0<12\epsilon<C_0/2$. Take a list of up to six
+points $x_i$ with ranks $s_i=r_i(x_i)<L$, allowing repeated rankings.
+Put $E_i=A_i(s_i)-x_i$. The points all belong to their respective
+domains precisely when the lattice avoids the union of the signed
+sets $E_i,-E_i$ away from zero. If $\mathcal E$ is this indexed list
+of signed sets, the volume of their union differs from $2\sum_i s_i$
+by at most the sum of pairwise intersection volumes. Consequently
+\begin{equation}\label{err}
+ \left|\Pr(\forall i,\ x_i\in D_i)-e^{-\sum_i s_i}\right|
+ \le O(e^{-cn})+\frac12\sum_{\{F,G\}\subset\mathcal E}|F\cap G|,
+\end{equation}
+where the sum runs over distinct indices, even when the sets coincide.
+For one point $x$ of rank below $L$, its two signed sets intersect
+in volume at most $(\ind_A*\ind_A)(2x)$ with $A=A_i(L)$. Integrating
+over $A$ costs at most $2^{-n}L^2$. Since $|D_i|=1$ and rank pushes
+volume forward to Lebesgue measure on $[0,\infty)$, we get
+\begin{equation}\label{tail}
+ \E|D_i\setminus A_i(L)|\le e^{-L}+O(Le^{-cn}+2^{-n}L^2).
+\end{equation}
+
+\newpage
+\topic{Convolution bounds}
+The sharp Young inequality of Beckner and Brascamp--Lieb
+\cite[(1.2)]{christ} at input exponents $3/2,3/2$ and $4/3,4/3$,
+respectively, gives
+\begin{equation}\label{sharp}
+ |\T(f_1,f_2,f_3)|\le g^n\prod_i\|f_i\|_{3/2},\qquad
+ \|f_1*f_2\|_2\le d^{n/2}\|f_1\|_{4/3}\|f_2\|_{4/3},
+ \quad d=\frac4{3\sqrt3}<g.
+\end{equation}
+Indeed the sharp multiplier for $\|f_1*f_2\|_q$ with both input
+exponents $p$ and $1+1/q=2/p$ is $(C_p^2/C_q)^n$, where
+$C_p^2=p^{1/p}/(p')^{1/p'}$ and $p'$ is conjugate to $p$.
+The first bound uses H\"older with the convolution in $L^3$.
+In particular a triple of sets of volume $L$ has integral at most
+$g^n L^2$, while a convolution of two such indicators has $L^2$ norm
+at most $d^{n/2}L^{3/2}$.
+
+Abbreviate $A_i=A_i(L)$. Truncating each $D_i$ to $A_i$ costs at most
+$g^n\sum_i|D_i\setminus A_i|^{2/3}$ in the integral. By \eqref{tail}
+and concavity the expected cost is at most $g^n e^{-c_1 n}$ for
+some $c_1>0$. The same estimate holds after reducing $c_1$ for
+truncating the deterministic functions $e^{-r_i}$, since their
+$L^{3/2}$ norms are at most one and the norms of the discarded tails
+are at most $e^{-L}$.
+
+\topic{The first two moments}
+Let $U$ and $M_0$ denote the truncated integrals for the random
+indicators and deterministic functions, respectively, at the fixed
+questions. For $j=1,2$, integrate \eqref{err} on $j$ copies of
+$x_1+x_2+x_3=0$, restricting each $x_i$ to $A_i$ in its copy and
+using ordinary Lebesgue measure on the two free variables. This
+bounds $|\E U^j-M_0^j|$. The uniform error term contributes
+$O(e^{-cn})(g^n L^2)^j$.
+
+For clarity, use $\mu$ for the unnormalized measure on one restricted
+triple. It has mass at most $g^nL^2$. The measure for two triples
+is the product $\mu\otimes\mu$, although all six selection events
+refer to the same lattice.
+
+Each intersection in \eqref{err} is bounded by a convolution $H$
+of two indicators of the $A_i$ or their reflections, evaluated at
+$x_i\pm x_k$ up to sign, or at $2x_i$ for the two signs of one
+point. Indeed one can enlarge the rank sublevel sets to $A_i,A_k$
+before translating. We have $\|H\|_2\le d^{n/2}L^{3/2}$. There are
+two cases.
+
+\begin{enumerate}
+\item Within one triple, the density of $x_i\pm x_k$ for different
+points is bounded by such a convolution, by dropping the third
+constraint $x_\ell\in A_\ell$. The one-point density of $x_i$ has
+the same bound since $x_i=-x_k-x_\ell$. Dilation by two only
+decreases its $L^2$ norm. Since the pushforward densities and $H$ have this same norm bound, Cauchy--Schwarz shows that each intersection
+therefore costs at most $d^n L^3$ on this triple, with a further
+factor at most $g^n L^2$ if there is another triple.
+\item Across two triples the density of $x_i\pm x_k$ is a convolution
+of the separate one-point densities, possibly reflected. Each has
+$L^1$ norm at most $g^nL^2$ and $L^2$ norm at most $d^{n/2}L^{3/2}$.
+The $L^2$ norm of their convolution is bounded by the product of
+these two bounds. Pairing with $H$ costs at most $d^n g^nL^5$.
+\end{enumerate}
+
+As $d<g$, absorbing the polynomial factors gives for some $c_2>0$
+\[
+ |\E U^j-M_0^j|\le g^{jn}e^{-c_2 n},\qquad j=1,2 .
+\]
+Since $M_0\le g^n$, expansion of the square yields
+$\E(U-M_0)^2\le 3g^{2n}e^{-c_2 n}$. Taking square roots, restoring
+the tails and averaging the absolute error over questions proves
+Theorem~\ref{concentrate} for exact sums. The estimate for the
+remaining terms of \eqref{mod} gives the full claim.\hfill$\square$
+
+\newpage
+\section{Radial optimization}\label{radial}
+By the Riesz rearrangement inequality \cite[\S1]{christ}, $\T$ on
+nonnegative functions can only increase upon symmetric decreasing
+rearrangement. Each $e^{-r_i}$ rearranges to $e^{-r_*}$ by the
+volume condition. Thus each summand in $M$ is maximized by
+$\mathcal R_*$. It remains to evaluate this one integral. We do so
+for a general radial profile to include the ball comparison.
+
+Take $f(x)=h(\omega_n\|x\|_2^n)$ for a nonnegative measurable $h$ with
+$0<\int_0^\infty u^{-1/3}h(u)\,du<\infty$. Measure the lengths $r,s,t$
+of $x,y,-x-y$ in units of the radius of a ball of volume one. Write
+\[
+ u=r^n,\quad v=s^n,\quad w=t^n,\qquad
+ D=r^2s^2-\tfrac14(t^2-r^2-s^2)^2,\qquad
+ c_n=\frac{\Gamma(n/2)}{\sqrt\pi\,\Gamma((n-1)/2)}.
+\]
+The radial measures in $x,y$ are $du,dv$, and the cosine $z$ of
+their angle has density $c_n(1-z^2)^{(n-3)/2}$ on $(-1,1)$.
+Substitute $z=(t^2-r^2-s^2)/(2rs)$, with $dz=t^2\,dw/(nrsw)$, to get
+\[
+ \T(f,f,f)=\frac{c_n g^{n-3}}{n}
+ \int_{D>0}h(u)h(v)h(w)(uvw)^{2/n-1}
+          (D/g^2)^{(n-3)/2}\,du\,dv\,dw .
+\]
+
+To bound the weight, write $r^2=X+Y$, $s^2=Y+Z$, $t^2=Z+X$.
+Then $D=XY+YZ+ZX$. By scaling $X,Y,Z$ we may suppose $D=3$.
+Now $X+Y+Z\ge3$ by squaring, since the sum is positive.
+Also $XYZ\le1$ by AM--GM on $XY,YZ,ZX$ if the three variables
+are positive, and otherwise by positivity of their pair sums.
+Thus $(rst)^2=3(X+Y+Z)-XYZ\ge8$ in this normalization.
+Undoing the scaling gives
+\[
+ D\le g^2(rst)^{4/3}.
+\]
+Thus for $n\ge4$ the geometric weight, set to zero when $D\le0$, is
+\[
+ (uvw)^{-1/3}Q^{(n-3)/2},\qquad
+ Q=\frac{\max(D,0)}{g^2(rst)^{4/3}}\in[0,1].
+\]
+Put $I=\int_0^\infty u^{-1/3}h(u)\,du$ and take $u,v,w$ independently
+with density $u^{-1/3}h(u)/I$. The integral becomes
+\begin{equation}\label{profile}
+ \T(f,f,f)=\frac{c_ng^{n-3}}{n} I^3\,\E Q^{(n-3)/2}.
+\end{equation}
+In particular the expectation is at most one.
+
+\topic{The correction term}
+Suppose $\log u$ has finite fourth moment, with natural logarithms.
+Let $\ell$ be the vector $(\log u,\log v,\log w)$ after subtracting
+the sample mean from each coordinate. By homogeneity, in computing
+$Q$ we can use the lengths $e^{a_i}$ with $a=\ell/n$. Since
+$\sum_i a_i=0$, near zero
+\[
+ Q=\frac{2\sum_i e^{-2a_i}-\sum_i e^{4a_i}}3
+   =1-\frac43\|a\|_2^2+O(\|a\|_2^3).
+\]
+The quadratic expansion with its cubic error bound holds globally on the centered
+plane, since $0\le Q\le1$ outside any fixed neighborhood as well.
+Similarly $1-Q=O(\|a\|_2^2)$ everywhere.
+
+\newpage
+For $p=(n-3)/2\ge2$, Taylor's formula on $[0,1]$ gives
+$Q^p=1-p(1-Q)+O(p^2(1-Q)^2)$. Hence
+\[
+ \E Q^p=1-\frac{2}{3n}\E\|\ell\|_2^2+O_h(n^{-2})
+ =1-\frac{4}{3n}\operatorname{Var}(\log u)+O_h(n^{-2}).
+\]
+Here the squared norm of the centered sample has expectation twice
+the variance, and the remainder is controlled by the third and
+fourth moments. Stirling's expansion gives
+$c_n=\sqrt{n/(2\pi)}(1-3/(4n)+O(n^{-2}))$. Substitution into
+\eqref{profile} yields
+\[
+ \T(f,f,f)=\frac{g^n}{\sqrt n}\frac{I^3}{g^3\sqrt{2\pi}}
+ \left(1-\frac{3/4+(4/3)\operatorname{Var}(\log u)}{n}
+ +O_h(n^{-2})\right).
+\]
+For $h(u)=e^{-u}$ we have $I=\Gamma(2/3)$ and
+$\E u^s=\Gamma(2/3+s)/\Gamma(2/3)$ near $s=0$. Differentiating
+its logarithm twice gives $(\log\Gamma)''(2/3)$ for the variance.
+Theorem~\ref{main} follows from Theorem~\ref{concentrate} and
+rearrangement, decreasing $\alpha$ if necessary.
+For $h(u)=\ind_{\{u<1\}}$ we have $I=3/2$ and $-\log u$ is exponential
+of rate $2/3$. Thus $\frac4{27}P_n$ has leading constant
+$1/(2g^3\sqrt{2\pi})=0.30710591\ldots$, giving the stated comparison.
+
+\topic{Scope}
+For fixed lattice and fixed fundamental domains, rearrangement
+bounds the exact zero-sum term by $P_n$ even if the domains depend
+on the lattice. The nonzero terms were bounded using rankings
+independent of the lattice. The estimate for a list in
+Section~\ref{approx} still requires averaging over the shifts.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{chandler} J. Chandler.
+\href{https://doi.org/10.5281/zenodo.24700092}{A geometric lower bound for classical parallel repetition of the GHZ game}. Zenodo, 2026.
+\bibitem{christ} M. Christ.
+\href{https://arxiv.org/abs/1112.4875}{Near-extremizers of Young's inequality for $\R^d$}. arXiv:1112.4875, 2011.
+\bibitem{dall} J. Dall and M. Christensen.
+\href{https://arxiv.org/abs/cond-mat/0203026}{Random geometric graphs}. arXiv:cond-mat/0203026, 2002.
+\bibitem{dominik} Dominik M. B.
+\href{https://doi.org/10.5281/zenodo.25157734}{Lattice sampling and lower bounds for sum--difference exponents}. Zenodo, 2026.
+\bibitem{upper} M. Grenfell.
+\href{https://github.com/macklpgr/ghz-repetition/releases/tag/v1.0.0}{Crossing at maximum entropy in classical GHZ repetition}. Version 1.0.0, 2026.
+\bibitem{kim} S. Kim.
+\href{https://arxiv.org/abs/1611.02880v3}{Random lattice vectors in a set of size $O(n)$}. arXiv:1611.02880v3, 2018.
+\bibitem{shin} T. Shin.
+\href{https://arxiv.org/abs/2612.36044}{A Gaussian lower bound construction for the sum-difference constant}. arXiv:2612.36044, 2026.
+\bibitem{siegel} C. L. Siegel.
+A mean value theorem in geometry of numbers. \emph{Ann. of Math.} (2) \textbf{46} (1945), 340--347.
+\bibitem{zong} Y. Zong.
+\href{https://arxiv.org/abs/2612.32114}{Sum-difference entropy and the classical value of repeated GHZ}. arXiv:2612.32114, 2026.
+\end{thebibliography}
+\noindent{\footnotesize OpenAI Codex developed the mathematics and wrote this preprint and its verification code under Mack Grenfell's direction. Lean checked the parity identities, the normalized area inequality and selected polynomial identities in the expansion. The analytic and probabilistic arguments are not formalized. No human verification or peer review is claimed.}
+\end{document}
